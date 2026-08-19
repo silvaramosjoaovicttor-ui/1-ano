@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para você ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Georgia", serif;
+    background: #080812;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* =========================
+   FUNDO
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 80, 140, .15), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(130, 80, 255, .12), transparent 30%);
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* ESTRELAS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: .7;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+
+/* =========================
+   CORAÇÕES
+========================= */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 18px;
+    pointer-events: none;
+    animation: subir 7s linear forwards;
+    z-index: 5;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero small {
+    color: #ff9abb;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff6f9c;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #d8d8df;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.scroll {
+    margin-top: 50px;
+    animation: floating 2s infinite ease-in-out;
+    color: #aaa;
+}
+
+@keyframes floating {
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+
+section {
+    padding: 100px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    font-weight: normal;
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #aaa;
+}
+
+/* =========================
+   CONTADOR
+========================= */
+
+.counter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.time {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    padding: 25px 10px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.time strong {
+    display: block;
+    font-size: 35px;
+    color: #ff82a8;
+}
+
+.time span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* =========================
+   GALERIA
+========================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.photo {
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    background: #151522;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.photo:hover img {
+    transform: scale(1.08);
+}
+
+.photo p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px 15px 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+/* =========================
+   CARTA
+========================= */
+
+.letter {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 25px;
+    padding: 45px;
+    line-height: 2;
+    color: #ddd;
+    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+}
+
+.letter .signature {
+    margin-top: 30px;
+    text-align: right;
+    color: #ff82a8;
+    font-size: 22px;
+}
+
+/* =========================
+   MOTIVOS
+========================= */
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.reason {
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.07);
+    transition: .3s;
+}
+
+.reason:hover {
+    transform: translateY(-5px);
+    background: rgba(255,100,150,.08);
+}
+
+.reason span {
+    color: #ff82a8;
+    font-size: 25px;
+}
+
+/* =========================
+   SURPRESA
+========================= */
+
+.surprise {
+    text-align: center;
+    padding-bottom: 150px;
+}
+
+.surprise button {
+    border: none;
+    padding: 17px 35px;
+    border-radius: 50px;
+    background: #ff6f9c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.surprise button:hover {
+    transform: scale(1.05);
+    background: #ff4f88;
+}
+
+.hidden-message {
+    display: none;
+    margin: 35px auto 0;
+    max-width: 600px;
+    font-size: 25px;
+    line-height: 1.6;
+    color: #ffb2c8;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #777;
+    border-top: 1px solid rgba(255,255,255,.05);
+}
+
+footer span {
+    color: #ff6f9c;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width: 700px) {
+
+    .counter {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        height: 330px;
+    }
+
+    .reasons {
+        grid-template-columns: 1fr;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    section {
+        padding: 70px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- =========================
+     INÍCIO
+========================= -->
+
+<header class="hero">
+
+    <small>Uma pequena surpresa para você</small>
+
+    <h1>
+        Para <span>Celeste</span> ❤️
+    </h1>
+
+    <p>
+        Talvez a distância coloque quilômetros entre nós,
+        mas nunca conseguiu colocar distância entre nossos corações.
+    </p>
+
+    <div class="scroll">
+        ↓ role para descobrir ↓
+    </div>
+
+</header>
+
+
+<!-- =========================
+     CONTADOR
+========================= -->
+
+<section>
+
+    <div class="section-title">
+        <h2>Quanto tempo já passou?</h2>
+        <p>Desde o dia em que nossa história começou.</p>
+    </div>
+
+    <div class="counter">
+
+        <div class="time">
+            <strong id="days">0</strong>
+            <span>DIAS</span>
+        </div>
+
+        <div class="time">
+            <strong id="hours">0</strong>
+            <span>HORAS</span>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">0</strong>
+            <span>MINUTOS</span>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">0</strong>
+            <span>SEGUNDOS</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MEMÓRIAS
+========================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Nossas memórias 📸</h2>
+
+        <p>
+            Alguns dos momentos que fizeram nossa história ser nossa.
+        </p>
+
+    </div>
+
+    <div class="gallery">
+
+        <!-- TROQUE AS IMAGENS ABAIXO -->
+
+        <div class="photo">
+            <img src="foto1.jpg">
+            <p>O começo de tudo ❤️</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto2.jpg">
+            <p>Um dos meus momentos favoritos.</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto3.jpg">
+            <p>Mais uma memória que eu guardaria para sempre.</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto4.jpg">
+            <p>Você sempre consegue deixar meus dias melhores.</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto5.jpg">
+            <p>Nós dois. Do nosso jeito.</p>
+        </div>
+
+        <div class="photo">
+            <img src="foto6.jpg">
+            <p>E ainda temos tantas histórias para viver.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CARTA
+========================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Uma carta para você 💌</h2>
+
+    </div>
+
+    <div class="letter">
+
+        <p>
+            Amor,
+        </p>
+
+        <p>
+            Hoje faz um ano desde que começamos nossa história.
+            E quando eu paro para pensar em tudo que aconteceu,
+            parece até estranho imaginar como uma pessoa conseguiu
+            se tornar tão importante para mim em tão pouco tempo.
+        </p>
+
+        <p>
+            A distância pode fazer algumas coisas serem difíceis.
+            Eu queria poder estar aí, te abraçar, passar um dia inteiro
+            ao seu lado e criar memórias pessoalmente.
+            Mas mesmo longe, você continua presente em uma parte enorme
+            da minha vida.
+        </p>
+
+        <p>
+            Obrigado por cada conversa, cada risada, cada momento,
+            cada carinho e até pelos momentos difíceis.
+            Tudo isso fez nossa história ser exatamente o que ela é.
+        </p>
+
+        <p>
+            Eu não sei exatamente o que o futuro vai trazer,
+            mas sei que ainda quero viver muita coisa ao seu lado.
+            Quero continuar colecionando momentos,
+            histórias e memórias com você.
+        </p>
+
+        <p>
+            Feliz 1 ano para nós.
+            Que esse seja apenas o primeiro capítulo
+            de uma história muito maior.
+        </p>
+
+        <div class="signature">
+            Com amor,<br>
+            Luh ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MOTIVOS
+========================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Alguns motivos pelos quais amo você</h2>
+
+        <p>
+            E sim, eu poderia continuar por muito mais tempo.
+        </p>
+
+    </div>
+
+    <div class="reasons">
+
+        <div class="reason">
+            <span>01</span>
+            <p>Porque você consegue melhorar meus dias simplesmente estando presente.</p>
+        </div>
+
+        <div class="reason">
+            <span>02</span>
+            <p>Porque seu jeito é uma das coisas que mais gosto em você.</p>
+        </div>
+
+        <div class="reason">
+            <span>03</span>
+            <p>Porque com você até conversas simples se tornam especiais.</p>
+        </div>
+
+        <div class="reason">
+            <span>04</span>
+            <p>Porque você se tornou uma das minhas pessoas favoritas.</p>
+        </div>
+
+        <div class="reason">
+            <span>05</span>
+            <p>Porque eu amo as memórias que construímos juntos.</p>
+        </div>
+
+        <div class="reason">
+            <span>06</span>
+            <p>Porque ainda quero descobrir muitos outros motivos para te amar.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SURPRESA FINAL
+========================= -->
+
+<section class="surprise">
+
+    <div class="section-title">
+
+        <h2>Tem mais uma coisa...</h2>
+
+    </div>
+
+    <button onclick="mostrarSurpresa()">
+        Clique aqui ❤️
+    </button>
+
+    <div class="hidden-message" id="surpriseMessage">
+
+        <p>
+            Se eu pudesse escolher novamente,
+            escolheria você.
+        </p>
+
+        <p>
+            Em qualquer lugar,
+            em qualquer época,
+            em qualquer versão da nossa história.
+        </p>
+
+        <p>
+            Eu escolheria você. ❤️
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Feito especialmente para <span>você</span> ❤️
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   ESTRELAS
+========================= */
+
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 120; i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* =========================
+   CONTADOR
+========================= */
+
+const inicio = new Date("2025-08-19T00:00:00");
+
+function atualizarContador(){
+
+    const agora = new Date();
+
+    let diferenca = agora - inicio;
+
+    const segundosTotais =
+        Math.floor(diferenca / 1000);
+
+    const dias =
+        Math.floor(segundosTotais / 86400);
+
+    const horas =
+        Math.floor((segundosTotais % 86400) / 3600);
+
+    const minutos =
+        Math.floor((segundosTotais % 3600) / 60);
+
+    const segundos =
+        segundosTotais % 60;
+
+    document.getElementById("days").textContent = dias;
+
+    document.getElementById("hours").textContent =
+        String(horas).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutos).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(segundos).padStart(2, "0");
+}
+
+setInterval(atualizarContador, 1000);
+
+atualizarContador();
+
+
+/* =========================
+   CORAÇÕES
+========================= */
+
+function criarCoracao(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (Math.random() * 15 + 12) + "px";
+
+    heart.style.animationDuration =
+        (Math.random() * 4 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(criarCoracao, 900);
+
+
+/* =========================
+   SURPRESA
+========================= */
+
+function mostrarSurpresa(){
+
+    const mensagem =
+        document.getElementById("surpriseMessage");
+
+    mensagem.style.display = "block";
+
+    for(let i = 0; i < 25; i++){
+
+        setTimeout(criarCoracao, i * 60);
+
+    }
+}
+
+</script>
+
+</body>
+  </html>
